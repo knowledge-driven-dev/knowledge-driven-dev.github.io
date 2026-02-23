@@ -1,1 +1,899 @@
-<h1>Mi primera página</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge-Driven Development — The specification is the truth</title>
+  <meta name="description" content="KDD is a methodology where structured specifications are the source of truth and code is derived. Document your domain as code: versioned, validated, tested.">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg: #ffffff;
+      --color-text: #1a1a2e;
+      --color-text-secondary: #555770;
+      --color-accent: #4f46e5;
+      --color-accent-light: #eef2ff;
+      --color-accent-dark: #3730a3;
+      --color-border: #e2e4ea;
+      --color-surface: #f8f9fc;
+      --color-surface-alt: #f1f3f9;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --max-width: 1100px;
+      --radius: 10px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3 {
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--color-text-secondary);
+      max-width: 640px;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-header--center {
+      text-align: center;
+    }
+
+    .section-header--center .section-subtitle {
+      margin: 0 auto;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn--primary {
+      background: var(--color-accent);
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background: var(--color-accent-dark);
+    }
+
+    .btn--secondary {
+      background: var(--color-bg);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    /* ── Grid helpers ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card__title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card__text {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════
+       HEADER / NAV
+       ══════════════════════════════════ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav__brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--color-text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav__brand span {
+      color: var(--color-accent);
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav__links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav__links a:hover {
+      color: var(--color-text);
+    }
+
+    .nav__github {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav__github svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ══════════════════════════════════
+       HERO
+       ══════════════════════════════════ */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+
+    .hero__title {
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero__tagline {
+      font-family: var(--font-mono);
+      font-size: clamp(14px, 2vw, 17px);
+      color: var(--color-accent);
+      background: var(--color-accent-light);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+    }
+
+    .hero__description {
+      font-size: 19px;
+      color: var(--color-text-secondary);
+      max-width: 600px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ══════════════════════════════════
+       PROBLEM
+       ══════════════════════════════════ */
+    .problem {
+      background: var(--color-surface);
+    }
+
+    .problem-card {
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .problem-card__icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .problem-card__title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .problem-card__text {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+    }
+
+    /* ══════════════════════════════════
+       WHAT IS KDD — PRINCIPLES
+       ══════════════════════════════════ */
+    .principles .card {
+      border-top: 3px solid var(--color-accent);
+    }
+
+    .principles .card__number {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .principles .card__quote {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--color-text-secondary);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* ══════════════════════════════════
+       LAYERS
+       ══════════════════════════════════ */
+    .layers {
+      background: var(--color-surface);
+    }
+
+    .layers-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .layer-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 1.3fr;
+      gap: 0;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .layer-row:hover {
+      box-shadow: 0 2px 12px rgba(79, 70, 229, 0.08);
+    }
+
+    .layer-row__num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-accent);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .layer-row__main {
+      padding: 20px 24px;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .layer-row__name {
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 2px;
+    }
+
+    .layer-row__question {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--color-accent);
+    }
+
+    .layer-row__detail {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .layer-row__desc {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .layer-row__artifacts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .artifact-tag {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      background: var(--color-surface-alt);
+      color: var(--color-text-secondary);
+      padding: 3px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .layers-note {
+      text-align: center;
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      margin-top: 32px;
+    }
+
+    .layers-note strong {
+      color: var(--color-text);
+    }
+
+    /* ══════════════════════════════════
+       WHO IT'S FOR
+       ══════════════════════════════════ */
+    .audience-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .audience-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 24px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      background: var(--color-bg);
+    }
+
+    .audience-item__icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .audience-item__title {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .audience-item__text {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+    }
+
+    /* ══════════════════════════════════
+       BENEFITS
+       ══════════════════════════════════ */
+    .benefits {
+      background: var(--color-surface);
+    }
+
+    /* ══════════════════════════════════
+       CTA
+       ══════════════════════════════════ */
+    .cta {
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .cta__title {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .cta__text {
+      font-size: 18px;
+      color: var(--color-text-secondary);
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    /* ══════════════════════════════════
+       FOOTER
+       ══════════════════════════════════ */
+    .footer {
+      border-top: 1px solid var(--color-border);
+      padding: 32px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--color-text-secondary);
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer__links a {
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer__links a:hover {
+      color: var(--color-accent);
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+       ══════════════════════════════════ */
+    @media (max-width: 768px) {
+      section {
+        padding: 56px 0;
+      }
+
+      .nav__links {
+        gap: 20px;
+      }
+
+      .nav__links .nav__hide-mobile {
+        display: none;
+      }
+
+      .grid-3, .grid-2, .audience-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 64px 0 48px;
+      }
+
+      .layer-row {
+        grid-template-columns: 44px 1fr;
+      }
+
+      .layer-row__detail {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--color-border);
+        padding: 16px 24px;
+      }
+
+      .layer-row__main {
+        border-right: none;
+      }
+
+      .footer__inner {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero__actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav class="nav">
+    <div class="container nav__inner">
+      <a href="/" class="nav__brand"><span>KDD</span> &middot; Knowledge-Driven Development</a>
+      <ul class="nav__links">
+        <li class="nav__hide-mobile"><a href="#layers">Layers</a></li>
+        <li class="nav__hide-mobile"><a href="#benefits">Benefits</a></li>
+        <li>
+          <a href="https://github.com/knowledge-driven-dev/kdd" class="nav__github" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__title">Knowledge-Driven<br>Development</h1>
+      <div class="hero__tagline">The code is a cache of the specification. The specification is the truth.</div>
+      <p class="hero__description">A methodology for product teams building complex systems &mdash; where structured specifications are the source of truth and code is derivable.</p>
+      <div class="hero__actions">
+        <a href="https://github.com/knowledge-driven-dev/kdd" class="btn btn--primary" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View on GitHub
+        </a>
+        <a href="#what-is-kdd" class="btn btn--secondary">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Problem ── -->
+  <section class="problem" id="problem">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="section-label">The Problem</span>
+        <h2 class="section-title">Your knowledge is fragmented</h2>
+        <p class="section-subtitle">You invest enormous effort writing code, but the knowledge justifying it lives scattered and decaying.</p>
+      </div>
+      <div class="grid-3">
+        <div class="problem-card">
+          <div class="problem-card__icon">&#x1F50D;</div>
+          <h3 class="problem-card__title">Fragmented knowledge</h3>
+          <p class="problem-card__text">Critical decisions live in Jira tickets, Slack threads, wikis nobody reads, and engineers' heads. There is no single place to understand <em>why</em> the system works the way it does.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-card__icon">&#x1F4C9;</div>
+          <h3 class="problem-card__title">Documentation that rots</h3>
+          <p class="problem-card__text">Docs are written once and forgotten. Within weeks, they diverge from reality. Nobody trusts them, so nobody reads them, so nobody updates them.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-card__icon">&#x1F6AA;</div>
+          <h3 class="problem-card__title">Knowledge walks out the door</h3>
+          <p class="problem-card__text">When people leave, they take the <em>why</em> with them. Onboarding becomes oral tradition. Each departure is an institutional memory loss.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── What is KDD ── -->
+  <section id="what-is-kdd">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="section-label">The Methodology</span>
+        <h2 class="section-title">What is KDD?</h2>
+        <p class="section-subtitle">A practice where domain knowledge is more valuable and durable than any implementation. Technologies change, frameworks die, architectures evolve &mdash; but specifications endure.</p>
+      </div>
+      <div class="grid-3 principles">
+        <div class="card">
+          <div class="card__number">Principle 01</div>
+          <h3 class="card__title">Documentation as Source of Truth</h3>
+          <p class="card__text">Each concept, rule, and decision has one canonical place. The specification defines what the system should do; code implements the specification. If they diverge, one is wrong.</p>
+          <p class="card__quote">"The code is a cache of the specification."</p>
+        </div>
+        <div class="card">
+          <div class="card__number">Principle 02</div>
+          <h3 class="card__title">Documentation as Knowledge</h3>
+          <p class="card__text">Documentation is not dead text. It's a living, navigable knowledge graph &mdash; consultable by humans for onboarding and by AI agents for reasoning, search, and code generation.</p>
+          <p class="card__quote">"Living knowledge for humans and machines."</p>
+        </div>
+        <div class="card">
+          <div class="card__number">Principle 03</div>
+          <h3 class="card__title">Documentation as Code</h3>
+          <p class="card__text">Specifications follow the same rigor as code: versioned in Git, linted, tested, and deployed. A full pipeline &mdash; edit, lint, test, deploy &mdash; ensures they stay accurate.</p>
+          <p class="card__quote">"Same rigor as code: version, lint, test, deploy."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Six Layers ── -->
+  <section class="layers" id="layers">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="section-label">The Framework</span>
+        <h2 class="section-title">Six Layers of Specification</h2>
+        <p class="section-subtitle">Each layer answers a fundamental question about your system, building progressively from business context to technical implementation.</p>
+      </div>
+      <div class="layers-stack">
+
+        <div class="layer-row">
+          <div class="layer-row__num">01</div>
+          <div class="layer-row__main">
+            <div class="layer-row__name">Problem</div>
+            <div class="layer-row__question">"Why does this exist?"</div>
+          </div>
+          <div class="layer-row__detail">
+            <div class="layer-row__desc">Business context, user pain, measurable objectives, and key decisions. The anchor for all priorities.</div>
+            <div class="layer-row__artifacts">
+              <span class="artifact-tag">PRD</span>
+              <span class="artifact-tag">Business Context</span>
+              <span class="artifact-tag">ADRs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-row__num">02</div>
+          <div class="layer-row__main">
+            <div class="layer-row__name">Domain</div>
+            <div class="layer-row__question">"What concepts exist?"</div>
+          </div>
+          <div class="layer-row__detail">
+            <div class="layer-row__desc">Pure domain model &mdash; entities, value objects, aggregates, events, and business rules. Technology-free.</div>
+            <div class="layer-row__artifacts">
+              <span class="artifact-tag">Entities</span>
+              <span class="artifact-tag">Value Objects</span>
+              <span class="artifact-tag">Events</span>
+              <span class="artifact-tag">Rules</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-row__num">03</div>
+          <div class="layer-row__main">
+            <div class="layer-row__name">Capabilities</div>
+            <div class="layer-row__question">"What can the system do?"</div>
+          </div>
+          <div class="layer-row__detail">
+            <div class="layer-row__desc">Abstract operations the system supports &mdash; decoupled from any interface. Commands write, queries read.</div>
+            <div class="layer-row__artifacts">
+              <span class="artifact-tag">Commands</span>
+              <span class="artifact-tag">Queries</span>
+              <span class="artifact-tag">Processes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-row__num">04</div>
+          <div class="layer-row__main">
+            <div class="layer-row__name">Interaction</div>
+            <div class="layer-row__question">"How do users interact?"</div>
+          </div>
+          <div class="layer-row__detail">
+            <div class="layer-row__desc">Use cases, UI views, components, and navigation flows. The interface is a client of capabilities, not their definition.</div>
+            <div class="layer-row__artifacts">
+              <span class="artifact-tag">Use Cases</span>
+              <span class="artifact-tag">Views</span>
+              <span class="artifact-tag">Components</span>
+              <span class="artifact-tag">Flows</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-row__num">05</div>
+          <div class="layer-row__main">
+            <div class="layer-row__name">Verification</div>
+            <div class="layer-row__question">"How do we verify it works?"</div>
+          </div>
+          <div class="layer-row__detail">
+            <div class="layer-row__desc">Executable acceptance criteria (Gherkin), formal requirements (EARS), and full traceability from test to business rule.</div>
+            <div class="layer-row__artifacts">
+              <span class="artifact-tag">Requirements</span>
+              <span class="artifact-tag">Acceptance Criteria</span>
+              <span class="artifact-tag">Traceability</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-row__num">06</div>
+          <div class="layer-row__main">
+            <div class="layer-row__name">Architecture</div>
+            <div class="layer-row__question">"How is it technically built?"</div>
+          </div>
+          <div class="layer-row__detail">
+            <div class="layer-row__desc">Technical stack, repository topology, and artifact-to-code mappings. Change the charter, regenerate scaffolds &mdash; specs stay untouched.</div>
+            <div class="layer-row__artifacts">
+              <span class="artifact-tag">Implementation Charter</span>
+              <span class="artifact-tag">Technical ADRs</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="layers-note"><strong>Dependency rule:</strong> each layer only references layers below it. Domain stays pure, capabilities stay generic, UI is replaceable.</p>
+    </div>
+  </section>
+
+  <!-- ── Who It's For ── -->
+  <section id="audience">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="section-label">Audience</span>
+        <h2 class="section-title">Who is KDD for?</h2>
+        <p class="section-subtitle">KDD is designed for teams where the cost of losing knowledge exceeds the cost of capturing it.</p>
+      </div>
+      <div class="audience-list">
+        <div class="audience-item">
+          <div class="audience-item__icon">&#x2699;</div>
+          <div>
+            <div class="audience-item__title">Complex domain teams</div>
+            <p class="audience-item__text">Product teams building systems where business rules, entities, and processes are too intricate to live only in code.</p>
+          </div>
+        </div>
+        <div class="audience-item">
+          <div class="audience-item__icon">&#x1F3DB;</div>
+          <div>
+            <div class="audience-item__title">Regulated industries</div>
+            <p class="audience-item__text">Organizations needing traceability from every feature back to a business requirement &mdash; healthcare, finance, legal.</p>
+          </div>
+        </div>
+        <div class="audience-item">
+          <div class="audience-item__icon">&#x1F504;</div>
+          <div>
+            <div class="audience-item__title">Long-lived systems</div>
+            <p class="audience-item__text">Teams where the knowledge must outlive any specific technology choice, framework version, or team composition.</p>
+          </div>
+        </div>
+        <div class="audience-item">
+          <div class="audience-item__icon">&#x1F465;</div>
+          <div>
+            <div class="audience-item__title">Scaling organizations</div>
+            <p class="audience-item__text">Cross-functional teams that need a shared language and shared source of truth to stay aligned as they grow.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Benefits ── -->
+  <section class="benefits" id="benefits">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="section-label">Benefits</span>
+        <h2 class="section-title">What you get</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card__icon">&#x1F4CD;</div>
+          <h3 class="card__title">Single Source of Truth</h3>
+          <p class="card__text">Every concept has one canonical place. Code, tests, and docs all derive from the same specification. No more conflicting versions.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">&#x25B6;</div>
+          <h3 class="card__title">Executable Specifications</h3>
+          <p class="card__text">Gherkin acceptance criteria become automated tests. Your documentation can't go out of sync because it <em>is</em> the test suite.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">&#x1F50E;</div>
+          <h3 class="card__title">Impact Analysis</h3>
+          <p class="card__text">Bidirectional links form a knowledge graph. Ask "if we change Rule X, what breaks?" and get a precise answer.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">&#x1F527;</div>
+          <h3 class="card__title">Technology-Agnostic</h3>
+          <p class="card__text">Layers 1&ndash;5 are technology-free. Swap frameworks, rewrite the backend, redesign the UI &mdash; your specifications survive.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">&#x1F680;</div>
+          <h3 class="card__title">Onboarding Acceleration</h3>
+          <p class="card__text">New developers read the domain, not tribal lore. Self-service onboarding replaces weeks of "ask the senior engineer."</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">&#x1F916;</div>
+          <h3 class="card__title">AI-Ready Knowledge</h3>
+          <p class="card__text">Atomic Markdown files with semantic metadata are ideal for RAG, embeddings, and AI agents that reason about your system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta" id="get-started">
+    <div class="container">
+      <h2 class="cta__title">Start building with KDD</h2>
+      <p class="cta__text">The methodology, templates, and full documentation are open source. Clone the repo and start structuring your domain today.</p>
+      <a href="https://github.com/knowledge-driven-dev/kdd" class="btn btn--primary" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Get started on GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>&copy; 2025 Knowledge-Driven Development</span>
+      <ul class="footer__links">
+        <li><a href="https://github.com/knowledge-driven-dev/kdd" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/knowledge-driven-dev/kdd/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
